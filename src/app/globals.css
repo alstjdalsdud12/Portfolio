@@ -47,6 +47,25 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --animate-hero-word: hero-word 15.3s ease-in-out infinite;
+
+  @keyframes hero-word {
+    0%,
+    10% {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    18%,
+    34% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    44%,
+    100% {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
 }
 
 :root {

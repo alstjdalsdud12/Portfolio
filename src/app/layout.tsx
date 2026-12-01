@@ -19,7 +19,7 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   title: "최민영 · 풀스택 포트폴리오",
   description:
-    "최민영의 풀스택 포트폴리오. 다양한 개발 방식을 추구하는 개발자를 목표로, 웹 화면과 API, 게임 클라이언트를 사례로 적습니다.",
+    "최민영의 풀스택 포트폴리오. 다양한 개발 경험을 추구하는 개발자를 목표로 합니다.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

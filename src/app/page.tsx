@@ -5,6 +5,18 @@ import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { profile, projects, stackGroups } from "@/lib/projects";
 
+const orbitWords = [
+  { label: "화면", top: "20%", left: "66%" },
+  { label: "API", top: "14%", left: "82%" },
+  { label: "게임", top: "40%", left: "74%" },
+  { label: "React", top: "32%", left: "90%" },
+  { label: "Spring", top: "56%", left: "66%" },
+  { label: "Unity", top: "62%", left: "84%" },
+  { label: "지도", top: "78%", left: "72%" },
+  { label: "119", top: "74%", left: "90%" },
+  { label: "캐릭터", top: "48%", left: "92%" },
+];
+
 export default function Home() {
   return (
     <div className="flex min-h-svh flex-col">
@@ -16,21 +28,20 @@ export default function Home() {
       </a>
       <SiteHeader />
       <main>
-        <section className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 sm:py-16 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-end">
-          <div>
+        <section className="hero-stage relative mx-auto flex min-h-[calc(100svh-3.5rem)] w-full max-w-6xl flex-col justify-center px-5 py-16 sm:px-8">
+          <div className="relative z-10 max-w-xl">
             <p className="text-sm font-medium text-index">
               {profile.name} · 풀스택 개발자
             </p>
-            <h1 className="mt-4 max-w-xl text-4xl leading-[1.3] font-semibold tracking-tight sm:text-5xl sm:leading-[1.25]">
-              다양한 개발 방식을
+            <h1 className="mt-4 text-[1.55rem] leading-[1.4] font-semibold tracking-tight sm:text-4xl sm:leading-[1.28] lg:text-5xl lg:leading-[1.22]">
+              다양한 개발 경험을
               <br />
               추구하는 개발자를
               <br />
-              목표로 합니다
+              목표로 하고 있습니다.
             </h1>
-            <p className="mt-5 max-w-md text-base leading-7 text-muted-foreground">
-              {profile.department} {profile.graduation}. 웹에서는 화면과 API를,
-              게임에서는 클라이언트와 서버를 다른 방식으로 맡았습니다.
+            <p className="mt-5 max-w-sm text-base leading-7 text-muted-foreground">
+              {profile.department} {profile.graduation}.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button render={<Link href="/#projects" />} className="h-11 px-4">
@@ -52,7 +63,28 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <nav aria-label="대표 프로젝트" className="border border-border bg-card">
+          <ul
+            className="pointer-events-none relative z-10 mt-10 flex max-w-xl flex-wrap gap-x-5 gap-y-3 lg:absolute lg:inset-0 lg:mt-0 lg:block lg:max-w-none"
+            aria-hidden="true"
+          >
+            {orbitWords.map((word, index) => (
+              <li
+                key={word.label}
+                className="font-mono text-sm tracking-[0.16em] text-index opacity-70 lg:absolute lg:animate-hero-word lg:opacity-0 motion-reduce:animate-none motion-reduce:opacity-70 lg:motion-reduce:opacity-70"
+                style={{
+                  top: word.top,
+                  left: word.left,
+                  animationDelay: `${index * 1.7}s`,
+                }}
+              >
+                {word.label}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="border-t border-border">
+          <nav aria-label="대표 프로젝트" className="mx-auto w-full max-w-6xl border-x border-border bg-card">
             <ol>
               {projects.map((project, position) => (
                 <li
