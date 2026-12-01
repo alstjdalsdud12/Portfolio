@@ -21,15 +21,16 @@ export default function Home() {
             <p className="text-sm font-medium text-index">
               {profile.name} · 풀스택 개발자
             </p>
-            <h1 className="mt-4 max-w-xl text-4xl leading-[1.25] font-semibold tracking-tight sm:text-6xl sm:leading-[1.15]">
-              화면과 서버를
+            <h1 className="mt-4 max-w-xl text-4xl leading-[1.3] font-semibold tracking-tight sm:text-5xl sm:leading-[1.25]">
+              다양한 개발 방식을
               <br />
-              한 프로젝트로 <br className="sm:hidden" />
-              연결합니다
+              추구하는 개발자를
+              <br />
+              목표로 합니다
             </h1>
             <p className="mt-5 max-w-md text-base leading-7 text-muted-foreground">
-              {profile.department} {profile.graduation}. 가면가, 곁, AI 캐릭터
-              게임에서 맡은 화면과 API를 사례로 적었습니다.
+              {profile.department} {profile.graduation}. 웹에서는 화면과 API를,
+              게임에서는 클라이언트와 서버를 다른 방식으로 맡았습니다.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button render={<Link href="/#projects" />} className="h-11 px-4">
