@@ -5,16 +5,16 @@ import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { profile, projects, stackGroups } from "@/lib/projects";
 
-const orbitWords = [
-  { label: "화면", top: "20%", left: "66%" },
-  { label: "API", top: "14%", left: "82%" },
-  { label: "게임", top: "40%", left: "74%" },
-  { label: "React", top: "32%", left: "90%" },
-  { label: "Spring", top: "56%", left: "66%" },
-  { label: "Unity", top: "62%", left: "84%" },
-  { label: "지도", top: "78%", left: "72%" },
-  { label: "119", top: "74%", left: "90%" },
-  { label: "캐릭터", top: "48%", left: "92%" },
+const orbitWords: { label: string; top: string; left?: string; right?: string }[] = [
+  { label: "화면", top: "18%", left: "6%" },
+  { label: "Spring", top: "46%", left: "4%" },
+  { label: "지도", top: "74%", left: "8%" },
+  { label: "API", top: "16%", right: "7%" },
+  { label: "React", top: "40%", right: "5%" },
+  { label: "Unity", top: "64%", right: "8%" },
+  { label: "119", top: "80%", right: "14%" },
+  { label: "게임", top: "9%", left: "34%" },
+  { label: "캐릭터", top: "10%", right: "30%" },
 ];
 
 export default function Home() {
@@ -28,8 +28,8 @@ export default function Home() {
       </a>
       <SiteHeader />
       <main>
-        <section className="hero-stage relative mx-auto flex min-h-[calc(100svh-3.5rem)] w-full max-w-6xl flex-col justify-center px-5 py-16 sm:px-8">
-          <div className="relative z-10 max-w-xl">
+        <section className="relative flex min-h-[calc(100svh-3.5rem)] w-full flex-col items-center justify-center px-5 py-16 sm:px-8">
+          <div className="relative z-10 mx-auto max-w-3xl text-center">
             <p className="text-sm font-medium text-index">
               {profile.name} · 풀스택 개발자
             </p>
@@ -40,10 +40,10 @@ export default function Home() {
               <br />
               목표로 하고 있습니다.
             </h1>
-            <p className="mt-5 max-w-sm text-base leading-7 text-muted-foreground">
+            <p className="mx-auto mt-5 max-w-sm text-base leading-7 text-muted-foreground">
               {profile.department} {profile.graduation}.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Button render={<Link href="/#projects" />} className="h-11 px-4">
                 프로젝트 보기
               </Button>
@@ -64,16 +64,17 @@ export default function Home() {
             </div>
           </div>
           <ul
-            className="pointer-events-none relative z-10 mt-10 flex max-w-xl flex-wrap gap-x-5 gap-y-3 lg:absolute lg:inset-0 lg:mt-0 lg:block lg:max-w-none"
+            className="pointer-events-none z-10 mt-10 flex max-w-xl flex-wrap justify-center gap-x-5 gap-y-3 lg:absolute lg:inset-0 lg:mt-0 lg:block lg:max-w-none"
             aria-hidden="true"
           >
             {orbitWords.map((word, index) => (
               <li
                 key={word.label}
-                className="font-mono text-sm tracking-[0.16em] text-index opacity-70 lg:absolute lg:animate-hero-word lg:opacity-0 motion-reduce:animate-none motion-reduce:opacity-70 lg:motion-reduce:opacity-70"
+                className="font-mono text-sm tracking-[0.16em] text-index whitespace-nowrap opacity-70 lg:absolute lg:animate-hero-word lg:opacity-0 motion-reduce:animate-none motion-reduce:opacity-70 lg:motion-reduce:opacity-70"
                 style={{
                   top: word.top,
                   left: word.left,
+                  right: word.right,
                   animationDelay: `${index * 1.7}s`,
                 }}
               >
