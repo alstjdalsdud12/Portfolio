@@ -22,11 +22,11 @@ export default function Home() {
               {profile.name} · 풀스택 개발자
             </p>
             <h1 className="mt-4 max-w-xl text-4xl leading-[1.3] font-semibold tracking-tight sm:text-5xl sm:leading-[1.25]">
-              다양한 개발 방식을
+              다양한 개발 경험을
               <br />
               추구하는 개발자를
               <br />
-              목표로 합니다
+              목표로.
             </h1>
             <p className="mt-5 max-w-md text-base leading-7 text-muted-foreground">
               {profile.department} {profile.graduation}. 웹에서는 화면과 API를,
