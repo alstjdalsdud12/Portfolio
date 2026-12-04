@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
-import { getProject, projects } from "@/lib/projects";
+import { getProject, getProjectHref, projects } from "@/lib/projects";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -96,7 +96,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <ul className="mt-3 flex flex-col gap-2">
             {others.map((item) => (
               <li key={item.slug}>
-                <Link href={item.href} className="text-sm font-medium underline-offset-4 hover:underline">
+                <Link
+                  href={getProjectHref(item.href)}
+                  className="text-sm font-medium underline-offset-4 hover:underline"
+                >
                   {item.index} {item.name}
                 </Link>
               </li>

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { profile, projects, stackGroups } from "@/lib/projects";
+import { getProjectHref, profile, projects, stackGroups } from "@/lib/projects";
 
 const projectVisuals = [
   {
@@ -228,7 +228,7 @@ export default function Home() {
                   </div>
 
                   <div className="project-links">
-                    <Link className="project-link-primary" href={project.href}>
+                    <Link className="project-link-primary" href={getProjectHref(project.href)}>
                       프로젝트 사례
                       <ArrowRight aria-hidden="true" />
                     </Link>

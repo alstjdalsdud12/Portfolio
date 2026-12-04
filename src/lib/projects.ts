@@ -285,3 +285,9 @@ export const stackGroups: { title: string; items: string[] }[] = [
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
+
+export function getProjectHref(href: string) {
+  return process.env.FIGMA && process.env.NODE_ENV === "development"
+    ? `${href}?preview=case-v2`
+    : href;
+}
