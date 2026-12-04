@@ -1,236 +1,329 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  Gamepad2,
+  GitBranch,
+  HeartPulse,
+  MapPinned,
+} from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { Button } from "@/components/ui/button";
 import { profile, projects, stackGroups } from "@/lib/projects";
 
-const orbitWords: { label: string; top: string; left?: string; right?: string }[] = [
-  { label: "화면", top: "18%", left: "6%" },
-  { label: "Spring", top: "46%", left: "4%" },
-  { label: "지도", top: "74%", left: "8%" },
-  { label: "API", top: "16%", right: "7%" },
-  { label: "React", top: "40%", right: "5%" },
-  { label: "Unity", top: "64%", right: "8%" },
-  { label: "119", top: "80%", right: "14%" },
-  { label: "게임", top: "9%", left: "34%" },
-  { label: "캐릭터", top: "10%", right: "30%" },
-];
+const projectVisuals = [
+  {
+    slug: "gmg",
+    theme: "project-blue",
+    label: "MAP / TRAVEL",
+    title: "선택한 여행지가 실제 일정이 되도록.",
+    description:
+      "여행 조건과 지역 선택, 장소 탐색, 즐겨찾기, AI 일정 생성까지 끊기지 않는 하나의 흐름으로 연결했습니다.",
+    icon: MapPinned,
+    images: [
+      { src: "/projects/gmg/gmg1.png", width: 537, height: 866, alt: "가면가 여행 조건 입력 화면" },
+      { src: "/projects/gmg/gmg2.png", width: 535, height: 871, alt: "가면가 지도 지역 선택 화면" },
+      { src: "/projects/gmg/gmg3.png", width: 537, height: 867, alt: "가면가 관광지 탐색 화면" },
+      { src: "/projects/gmg/gmg4.png", width: 537, height: 867, alt: "가면가 즐겨찾기 화면" },
+      { src: "/projects/gmg/gmg5.png", width: 535, height: 867, alt: "가면가 AI 여행 일정 화면" },
+    ],
+  },
+  {
+    slug: "gyeot",
+    theme: "project-red",
+    label: "CARE / EMERGENCY",
+    title: "실패해도 다음 행동을 선택할 수 있도록.",
+    description:
+      "응급 상황에서 119 신고, 직접 증상 선택, 사진 확인, 주변 응급실 탐색으로 빠르게 이어지는 화면을 만들었습니다.",
+    icon: HeartPulse,
+    images: [
+      { src: "/projects/gyeot/gyeot1.png", width: 345, height: 752, alt: "곁 응급 도우미 첫 화면" },
+      { src: "/projects/gyeot/gyeot2.png", width: 345, height: 751, alt: "곁 119 신고 안내 화면" },
+      { src: "/projects/gyeot/gyeot3.png", width: 347, height: 751, alt: "곁 사진 또는 증상 선택 화면" },
+      { src: "/projects/gyeot/gyeot4.png", width: 347, height: 755, alt: "곁 증상 직접 선택 화면" },
+      { src: "/projects/gyeot/gyeot5.png", width: 327, height: 661, alt: "곁 주변 응급실 지도 화면" },
+    ],
+  },
+  {
+    slug: "vibe-coding-project",
+    theme: "project-lime",
+    label: "AI / GAME",
+    title: "한 줄의 아이디어를 플레이 가능한 캐릭터로.",
+    description:
+      "캐릭터 생성과 저장, 마을과 던전, 스킬과 상태 관리까지 Unity 클라이언트와 API를 직접 이어 완성했습니다.",
+    icon: Gamepad2,
+    images: [
+      { src: "/projects/vibe/vibe1.png", width: 441, height: 796, alt: "AI 캐릭터 게임 타이틀 화면" },
+      { src: "/projects/vibe/vibe2.png", width: 440, height: 787, alt: "AI 캐릭터 게임 캐릭터 선택 화면" },
+      { src: "/projects/vibe/vibe3.png", width: 440, height: 786, alt: "AI 캐릭터 게임 마을 메뉴 화면" },
+      { src: "/projects/vibe/vibe4.png", width: 442, height: 786, alt: "AI 캐릭터 게임 전투 화면" },
+      { src: "/projects/vibe/vibe5.png", width: 445, height: 785, alt: "AI 캐릭터 게임 캐릭터 상태 화면" },
+    ],
+  },
+] as const;
 
 export default function Home() {
   return (
-    <div className="flex min-h-svh flex-col">
-      <a
-        href="#projects"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-30 focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground"
-      >
+    <div className="portfolio-shell">
+      <a href="#projects" className="skip-link">
         프로젝트로 이동
       </a>
       <SiteHeader />
+
       <main>
-        <section className="relative flex min-h-[calc(100svh-3.5rem)] w-full flex-col items-center justify-center px-5 py-16 sm:px-8">
-          <div className="relative z-10 mx-auto max-w-3xl text-center">
-            <p className="text-sm font-medium text-index">
-              {profile.name} · 풀스택 개발자
-            </p>
-            <h1 className="mt-4 text-[1.55rem] leading-[1.4] font-semibold tracking-tight sm:text-4xl sm:leading-[1.28] lg:text-5xl lg:leading-[1.22]">
-              다양한 개발 경험을
-              <br />
-              추구하는 개발자를
-              <br />
-              목표로 하고 있습니다.
-            </h1>
-            <p className="mx-auto mt-5 max-w-sm text-base leading-7 text-muted-foreground">
-              {profile.department} {profile.graduation}.
-            </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Button render={<Link href="/#projects" />} className="h-11 px-4">
-                프로젝트 보기
-              </Button>
-              <Button
-                render={<a href={`mailto:${profile.email}`} />}
-                variant="outline"
-                className="h-11 bg-background px-4"
-              >
-                메일
-              </Button>
-              <Button
-                render={<a href={profile.github} target="_blank" rel="noreferrer" />}
-                variant="outline"
-                className="h-11 bg-background px-4"
-              >
-                GitHub
-              </Button>
-            </div>
-          </div>
-          <ul
-            className="pointer-events-none z-10 mt-10 flex max-w-xl flex-wrap justify-center gap-x-5 gap-y-3 lg:absolute lg:inset-0 lg:mt-0 lg:block lg:max-w-none"
-            aria-hidden="true"
-          >
-            {orbitWords.map((word, index) => (
-              <li
-                key={word.label}
-                className="font-mono text-sm tracking-[0.16em] text-index whitespace-nowrap opacity-70 lg:absolute lg:animate-hero-word lg:opacity-0 motion-reduce:animate-none motion-reduce:opacity-70 lg:motion-reduce:opacity-70"
-                style={{
-                  top: word.top,
-                  left: word.left,
-                  right: word.right,
-                  animationDelay: `${index * 1.7}s`,
-                }}
-              >
-                {word.label}
-              </li>
-            ))}
-          </ul>
-        </section>
+        <section className="hero-section" aria-labelledby="hero-title">
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="hero-glow hero-glow-one" aria-hidden="true" />
+          <div className="hero-glow hero-glow-two" aria-hidden="true" />
 
-        <section className="border-t border-border">
-          <nav aria-label="대표 프로젝트" className="mx-auto w-full max-w-6xl border-x border-border bg-card">
-            <ol>
-              {projects.map((project, position) => (
-                <li
-                  key={project.slug}
-                  className={position < projects.length - 1 ? "border-b border-border" : undefined}
-                >
-                  <Button
-                    render={<Link href={project.href} />}
-                    variant="ghost"
-                    className="h-auto min-h-28 w-full items-end justify-between gap-4 rounded-none px-5 py-5 text-left whitespace-normal hover:bg-primary hover:text-primary-foreground"
-                  >
-                    <span>
-                      <span className="block font-mono text-xs tracking-[0.18em] text-index group-hover/button:text-primary-foreground">
-                        {project.index} · {project.period}
-                      </span>
-                      <span className="mt-3 block text-2xl font-semibold tracking-tight sm:text-3xl">
-                        {project.name}
-                      </span>
-                      <span className="mt-1 block text-sm text-muted-foreground group-hover/button:text-primary-foreground">
-                        {project.role}
-                      </span>
-                    </span>
-                    <span className="inline-flex items-center gap-2 text-sm font-medium">
-                      사례
-                      <ArrowRight aria-hidden="true" />
-                    </span>
-                  </Button>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        </section>
-
-        <section id="projects" className="scroll-mt-20 border-t border-border">
-          <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
-            <p className="font-mono text-xs tracking-[0.18em] text-index">01</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight">프로젝트</h2>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
-              세 프로젝트 모두 공개 서비스 주소는 아직 없습니다. 저장소와 사례로
-              맡은 범위를 확인합니다.
-            </p>
-            <ol className="mt-8 divide-y divide-border border-y border-border">
-              {projects.map((project) => (
-                <li key={project.slug} className="grid gap-4 py-6 lg:grid-cols-[8rem_1fr_auto] lg:items-start">
-                  <p className="font-mono text-xs tracking-[0.16em] text-index">{project.period}</p>
-                  <div>
-                    <h3 className="text-2xl font-semibold tracking-tight">{project.name}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">
-                      {project.team} · {project.role}
-                    </p>
-                    <p className="mt-3 max-w-2xl text-base leading-7">{project.summary}</p>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {project.tags.map((tag) => (
-                        <li key={tag} className="border border-border px-2 py-1 text-xs">
-                          {tag}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="flex flex-wrap gap-2">
-                    <Button
-                      render={<Link href={project.href} />}
-                      variant="outline"
-                      className="h-11 bg-background px-4"
-                    >
-                      사례 보기
-                    </Button>
-                    <Button
-                      render={<a href={project.github} target="_blank" rel="noreferrer" />}
-                      variant="ghost"
-                      className="h-11 px-4"
-                    >
-                      저장소
-                    </Button>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section id="stack" className="scroll-mt-20 border-t border-border">
-          <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
-            <p className="font-mono text-xs tracking-[0.18em] text-index">02</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight">스택</h2>
-            <p className="mt-4 max-w-2xl text-base leading-7 text-muted-foreground">
-              세 저장소에서 실제로 이어진 기술만 적었습니다. 곁의 백엔드는 팀
-              서버이고, 본인 담당은 화면입니다.
-            </p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-              {stackGroups.map((group) => (
-                <li key={group.title} className="border border-border bg-card px-5 py-5">
-                  <h3 className="text-lg font-semibold">{group.title}</h3>
-                  <ul className="mt-3 space-y-2 text-sm leading-6 text-muted-foreground">
-                    {group.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section id="about" className="scroll-mt-20 border-t border-border">
-          <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
-            <p className="font-mono text-xs tracking-[0.18em] text-index">03</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight">소개</h2>
-            <div className="mt-4 max-w-2xl space-y-4 text-base leading-7 text-muted-foreground">
-              <p>
-                {profile.department} {profile.studentId}. {profile.graduation}.
+          <div className="hero-inner">
+            <div className="hero-copy">
+              <div className="eyebrow">
+                <span className="status-dot" />
+                FULL-STACK DEVELOPER · 2026
+              </div>
+              <h1 id="hero-title">
+                아이디어를
+                <br />
+                실제 동작하는
+                <br />
+                <em>서비스로.</em>
+              </h1>
+              <p className="hero-description">
+                화면에서 멈추지 않고 API와 데이터까지 연결합니다. 사용자가 다음
+                행동을 놓치지 않는 흐름을 만드는 개발자 최민영입니다.
               </p>
-              <p>
-                가면가에서는 화면과 즐겨찾기·일정 API를 맡았습니다. 곁에서는
-                프론트엔드로 실패 화면을 고쳤습니다. AI 캐릭터 게임은 클라이언트와
-                API, 저장을 혼자 이었습니다.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <section id="contact" className="scroll-mt-20 border-t border-border">
-          <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
-            <p className="font-mono text-xs tracking-[0.18em] text-index">04</p>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight">연락</h2>
-            <ul className="mt-6 space-y-3 text-base">
-              <li>
-                <a className="underline-offset-4 hover:underline" href={`mailto:${profile.email}`}>
-                  {profile.email}
+              <div className="hero-actions">
+                <a className="action-primary" href="#projects">
+                  프로젝트 탐색
+                  <ArrowDown aria-hidden="true" />
                 </a>
-              </li>
-              <li>
                 <a
-                  className="underline-offset-4 hover:underline"
+                  className="action-secondary"
                   href={profile.github}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  github.com/{profile.githubLogin}
+                  GitHub
+                  <ArrowUpRight aria-hidden="true" />
                 </a>
-              </li>
+              </div>
+            </div>
+
+            <div className="signal-map" aria-label="대표 프로젝트 바로가기">
+              <div className="signal-orbit signal-orbit-one" aria-hidden="true" />
+              <div className="signal-orbit signal-orbit-two" aria-hidden="true" />
+              <span className="signal-crosshair" aria-hidden="true" />
+              {projectVisuals.map((visual, index) => {
+                const Icon = visual.icon;
+                const project = projects.find((item) => item.slug === visual.slug);
+
+                return (
+                  <a
+                    key={visual.slug}
+                    href={`#${visual.slug}`}
+                    className={`signal-node signal-node-${index + 1} ${visual.theme}`}
+                  >
+                    <span className="signal-node-icon">
+                      <Icon aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="signal-node-index">0{index + 1}</span>
+                      <strong>{project?.name}</strong>
+                      <small>{visual.label}</small>
+                    </span>
+                  </a>
+                );
+              })}
+              <div className="signal-center" aria-hidden="true">
+                <span>3</span>
+                <small>LIVE PROJECTS</small>
+              </div>
+            </div>
+          </div>
+
+          <div className="hero-meta">
+            <span>SEOUL · KR</span>
+            <span>{profile.department}</span>
+            <span>{profile.graduation}</span>
+          </div>
+        </section>
+
+        <section id="projects" className="projects-section" aria-labelledby="projects-title">
+          <div className="section-intro">
+            <p className="section-index">01 / SELECTED WORK</p>
+            <h2 id="projects-title">세 가지 아이디어,<br />세 가지 동작하는 결과.</h2>
+            <p>
+              서로 다른 문제를 화면, 서버, 데이터의 연결로 풀었습니다. 각 화면을
+              따라가며 제가 맡은 범위와 선택을 확인할 수 있습니다.
+            </p>
+          </div>
+
+          <div className="project-showcases">
+            {projectVisuals.map((visual, position) => {
+              const project = projects.find((item) => item.slug === visual.slug);
+              const Icon = visual.icon;
+
+              if (!project) return null;
+
+              return (
+                <article
+                  id={visual.slug}
+                  key={visual.slug}
+                  className={`project-showcase ${visual.theme}`}
+                >
+                  <div className="project-backdrop" aria-hidden="true">
+                    <span>0{position + 1}</span>
+                  </div>
+
+                  <div className="project-heading">
+                    <div>
+                      <p className="project-kicker">
+                        <Icon aria-hidden="true" />
+                        PROJECT 0{position + 1} · {visual.label}
+                      </p>
+                      <h3>{project.name}</h3>
+                    </div>
+                    <p className="project-period">{project.period}</p>
+                  </div>
+
+                  <div className="project-story">
+                    <div>
+                      <p className="project-role">{project.team} · {project.role}</p>
+                      <h4>{visual.title}</h4>
+                    </div>
+                    <div>
+                      <p>{visual.description}</p>
+                      <ul className="project-tags" aria-label={`${project.name} 기술`}>
+                        {project.tags.map((tag) => (
+                          <li key={tag}>{tag}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div className="screen-deck" aria-label={`${project.name} 주요 화면`}>
+                    {visual.images.map((image, imageIndex) => (
+                      <figure
+                        key={image.src}
+                        className={`screen-frame screen-frame-${imageIndex + 1}`}
+                      >
+                        <div className="screen-chrome" aria-hidden="true">
+                          <span />
+                          <span />
+                          <span />
+                          <small>SCREEN {String(imageIndex + 1).padStart(2, "0")}</small>
+                        </div>
+                        <Image
+                          src={image.src}
+                          width={image.width}
+                          height={image.height}
+                          sizes="(max-width: 640px) 64vw, (max-width: 1024px) 28vw, 19vw"
+                          alt={image.alt}
+                        />
+                      </figure>
+                    ))}
+                  </div>
+
+                  <div className="project-links">
+                    <Link className="project-link-primary" href={project.href}>
+                      프로젝트 사례
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                    <a
+                      className="project-link-secondary"
+                      href={project.github}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      <GitBranch aria-hidden="true" />
+                      저장소
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+
+        <section id="stack" className="system-section" aria-labelledby="system-title">
+          <div className="section-intro section-intro-dark">
+            <p className="section-index">02 / SYSTEM MAP</p>
+            <h2 id="system-title">기술을 나열하지 않고,<br />어디에 연결했는지 보여줍니다.</h2>
+          </div>
+
+          <div className="system-map">
+            <div className="system-core">
+              <span>BUILD</span>
+              <strong>IDEA</strong>
+              <small>TO SERVICE</small>
+            </div>
+            <ul>
+              {stackGroups.map((group, index) => (
+                <li key={group.title} className={`system-card system-card-${index + 1}`}>
+                  <span>0{index + 1}</span>
+                  <h3>{group.title}</h3>
+                  {group.items.map((item) => (
+                    <p key={item}>{item}</p>
+                  ))}
+                </li>
+              ))}
             </ul>
           </div>
         </section>
+
+        <section id="about" className="about-section" aria-labelledby="about-title">
+          <p className="section-index">03 / APPROACH</p>
+          <div className="about-grid">
+            <h2 id="about-title">
+              화면 뒤까지
+              <br />
+              <em>연결합니다.</em>
+            </h2>
+            <div className="about-principles">
+              <article>
+                <span>01</span>
+                <h3>아이디어를 구조로</h3>
+                <p>사용자 흐름을 먼저 정리하고 필요한 화면, API, 데이터를 나눕니다.</p>
+              </article>
+              <article>
+                <span>02</span>
+                <h3>실패도 경험으로</h3>
+                <p>정상 화면뿐 아니라 로딩, 빈 상태, 서버 오류 이후의 행동을 설계합니다.</p>
+              </article>
+              <article>
+                <span>03</span>
+                <h3>끝까지 동작하도록</h3>
+                <p>프론트엔드에서 멈추지 않고 실제 저장과 외부 서비스 연결까지 완성합니다.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="contact-section" aria-labelledby="contact-title">
+          <div>
+            <p className="section-index">04 / CONTACT</p>
+            <h2 id="contact-title">
+              다음 아이디어를
+              <br />
+              함께 움직여 볼까요?
+            </h2>
+          </div>
+          <div className="contact-actions">
+            <a href={`mailto:${profile.email}`}>
+              {profile.email}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              github.com/{profile.githubLogin}
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+          </div>
+        </section>
       </main>
+
       <SiteFooter />
     </div>
   );
