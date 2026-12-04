@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec npm exec -- next dev -p "$PORT" -H 0.0.0.0
