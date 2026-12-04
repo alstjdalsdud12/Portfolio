@@ -9,6 +9,7 @@ const figmaDevOrigin =
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
+  skipTrailingSlashRedirect: Boolean(process.env.FIGMA),
   basePath,
   assetPrefix: basePath || undefined,
   ...(figmaDevOrigin ? { allowedDevOrigins: [figmaDevOrigin] } : {}),
