@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -72,7 +73,20 @@ export default function Home() {
       </a>
       <SiteHeader />
 
-      <main>
+      <ViewTransition
+        enter={{
+          "nav-forward": "nav-forward",
+          "nav-back": "nav-back",
+          default: "none",
+        }}
+        exit={{
+          "nav-forward": "nav-forward",
+          "nav-back": "nav-back",
+          default: "none",
+        }}
+        default="none"
+      >
+        <main>
         <section className="hero-section" aria-labelledby="hero-title">
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-glow hero-glow-one" aria-hidden="true" />
@@ -184,7 +198,13 @@ export default function Home() {
                         <Icon aria-hidden="true" />
                         PROJECT 0{position + 1} · {visual.label}
                       </p>
-                      <h3>{project.name}</h3>
+                      <ViewTransition
+                        name={`project-title-${project.slug}`}
+                        share="project-title-morph"
+                        default="none"
+                      >
+                        <h3>{project.name}</h3>
+                      </ViewTransition>
                     </div>
                     <p className="project-period">{project.period}</p>
                   </div>
@@ -228,7 +248,11 @@ export default function Home() {
                   </div>
 
                   <div className="project-links">
-                    <Link className="project-link-primary" href={getProjectHref(project.href)}>
+                    <Link
+                      className="project-link-primary"
+                      href={getProjectHref(project.href)}
+                      transitionTypes={["nav-forward"]}
+                    >
                       프로젝트 사례
                       <ArrowRight aria-hidden="true" />
                     </Link>
@@ -322,7 +346,8 @@ export default function Home() {
             </a>
           </div>
         </section>
-      </main>
+        </main>
+      </ViewTransition>
 
       <SiteFooter />
     </div>
