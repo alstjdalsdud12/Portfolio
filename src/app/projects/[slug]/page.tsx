@@ -80,6 +80,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="mt-6 flex flex-wrap gap-2">
           <Button
             render={<a href={project.github} target="_blank" rel="noreferrer" />}
+            nativeButton={false}
             className="h-11 px-4"
           >
             저장소
@@ -88,6 +89,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <Button
               key={link.href}
               render={<a href={link.href} target="_blank" rel="noreferrer" />}
+              nativeButton={false}
               variant="outline"
               className="h-11 bg-background px-4"
             >
@@ -96,6 +98,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           ))}
           <Button
             render={<Link href="/#projects" transitionTypes={["nav-back"]} />}
+            nativeButton={false}
             variant="ghost"
             className="h-11 px-4"
           >
