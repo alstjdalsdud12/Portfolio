@@ -1,6 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ViewTransition } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -12,11 +10,13 @@ import {
 } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
+import { AnimatedRouteLink } from "@/components/animated-route-link";
 import { getProjectHref, profile, projects, stackGroups } from "@/lib/projects";
 
 const projectVisuals = [
   {
     slug: "gmg",
+    tone: "blue",
     theme: "project-blue",
     label: "MAP / TRAVEL",
     title: "선택한 여행지가 실제 일정이 되도록.",
@@ -33,6 +33,7 @@ const projectVisuals = [
   },
   {
     slug: "gyeot",
+    tone: "red",
     theme: "project-red",
     label: "CARE / EMERGENCY",
     title: "실패해도 다음 행동을 선택할 수 있도록.",
@@ -49,6 +50,7 @@ const projectVisuals = [
   },
   {
     slug: "vibe-coding-project",
+    tone: "lime",
     theme: "project-lime",
     label: "AI / GAME",
     title: "한 줄의 아이디어를 플레이 가능한 캐릭터로.",
@@ -73,20 +75,7 @@ export default function Home() {
       </a>
       <SiteHeader />
 
-      <ViewTransition
-        enter={{
-          "nav-forward": "nav-forward",
-          "nav-back": "nav-back",
-          default: "none",
-        }}
-        exit={{
-          "nav-forward": "nav-forward",
-          "nav-back": "nav-back",
-          default: "none",
-        }}
-        default="none"
-      >
-        <main>
+      <main className="route-page">
         <section className="hero-section" aria-labelledby="hero-title">
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-glow hero-glow-one" aria-hidden="true" />
@@ -198,13 +187,7 @@ export default function Home() {
                         <Icon aria-hidden="true" />
                         PROJECT 0{position + 1} · {visual.label}
                       </p>
-                      <ViewTransition
-                        name={`project-title-${project.slug}`}
-                        share="project-title-morph"
-                        default="none"
-                      >
-                        <h3>{project.name}</h3>
-                      </ViewTransition>
+                      <h3>{project.name}</h3>
                     </div>
                     <p className="project-period">{project.period}</p>
                   </div>
@@ -248,14 +231,15 @@ export default function Home() {
                   </div>
 
                   <div className="project-links">
-                    <Link
+                    <AnimatedRouteLink
                       className="project-link-primary"
                       href={getProjectHref(project.href)}
-                      transitionTypes={["nav-forward"]}
+                      tone={visual.tone}
+                      transitionLabel={project.name}
                     >
                       프로젝트 사례
                       <ArrowRight aria-hidden="true" />
-                    </Link>
+                    </AnimatedRouteLink>
                     <a
                       className="project-link-secondary"
                       href={project.github}
@@ -346,8 +330,7 @@ export default function Home() {
             </a>
           </div>
         </section>
-        </main>
-      </ViewTransition>
+      </main>
 
       <SiteFooter />
     </div>

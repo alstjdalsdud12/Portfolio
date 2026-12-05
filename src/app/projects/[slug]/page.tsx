@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ViewTransition } from "react";
+import { AnimatedRouteLink } from "@/components/animated-route-link";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
-import { getProject, getProjectHref, projects } from "@/lib/projects";
+import { getProject, getProjectHref, getProjectTone, projects } from "@/lib/projects";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -46,32 +45,13 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   return (
     <div className="flex min-h-svh flex-col">
       <SiteHeader />
-      <ViewTransition
-        enter={{
-          "nav-forward": "nav-forward",
-          "nav-back": "nav-back",
-          default: "none",
-        }}
-        exit={{
-          "nav-forward": "nav-forward",
-          "nav-back": "nav-back",
-          default: "none",
-        }}
-        default="none"
-      >
-        <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-8">
+      <main className="route-page mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-8">
           <p className="font-mono text-xs tracking-[0.18em] text-index">
             {project.index} · {project.period}
           </p>
-          <ViewTransition
-            name={`project-title-${project.slug}`}
-            share="project-title-morph"
-            default="none"
-          >
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">
-              {project.name}
-            </h1>
-          </ViewTransition>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">
+            {project.name}
+          </h1>
         <p className="mt-4 text-base leading-7 text-muted-foreground">
           {project.team} · {project.role}
         </p>
@@ -96,14 +76,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               {link.label}
             </Button>
           ))}
-          <Button
-            render={<Link href="/#projects" transitionTypes={["nav-back"]} />}
-            nativeButton={false}
-            variant="ghost"
-            className="h-11 px-4"
+          <AnimatedRouteLink
+            href={`/#${project.slug}`}
+            direction="back"
+            tone={getProjectTone(project.slug)}
+            transitionLabel={project.name}
+            className="detail-list-link"
           >
             목록
-          </Button>
+          </AnimatedRouteLink>
         </div>
         <ol className="mt-10 border-t border-border">
           {project.sections.map((section, index) => (
@@ -125,19 +106,19 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <ul className="mt-3 flex flex-col gap-2">
             {others.map((item) => (
               <li key={item.slug}>
-                <Link
+                <AnimatedRouteLink
                   href={getProjectHref(item.href)}
-                  transitionTypes={["nav-forward"]}
+                  tone={getProjectTone(item.slug)}
+                  transitionLabel={item.name}
                   className="text-sm font-medium underline-offset-4 hover:underline"
                 >
                   {item.index} {item.name}
-                </Link>
+                </AnimatedRouteLink>
               </li>
             ))}
           </ul>
         </nav>
-        </main>
-      </ViewTransition>
+      </main>
       <SiteFooter />
     </div>
   );

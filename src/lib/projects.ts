@@ -291,3 +291,9 @@ export function getProjectHref(href: string) {
     ? `${href}?preview=case-v2`
     : href;
 }
+
+export function getProjectTone(slug: string): "blue" | "red" | "lime" {
+  if (slug === "gmg") return "blue";
+  if (slug === "gyeot") return "red";
+  return "lime";
+}
