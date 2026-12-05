@@ -1249,7 +1249,101 @@
   }
 }
 
+.project-showcase {
+  display: grid;
+  min-height: calc(100svh - 4.5rem);
+  padding-top: clamp(2rem, 4vh, 3rem);
+  padding-bottom: clamp(2rem, 4vh, 3rem);
+  grid-template-areas:
+    "heading heading"
+    "story screens"
+    "links screens";
+  grid-template-columns: minmax(22rem, 0.72fr) minmax(0, 1.35fr);
+  grid-template-rows: auto 1fr auto;
+  column-gap: clamp(2.5rem, 5vw, 5rem);
+  row-gap: clamp(1rem, 2.4vh, 1.5rem);
+  align-items: start;
+}
+
+.project-heading {
+  grid-area: heading;
+  width: 100%;
+}
+
+.project-heading h3 {
+  margin-top: 0.55rem;
+  font-size: clamp(3.8rem, 7vw, 6.5rem);
+}
+
+.project-story {
+  display: grid;
+  width: 100%;
+  margin-top: 0;
+  align-self: center;
+  grid-area: story;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
+}
+
+.project-role {
+  line-height: 1.6;
+}
+
+.project-story h4 {
+  max-width: 32rem;
+  margin-top: 0.7rem;
+  font-size: clamp(1.65rem, 2.7vw, 2.75rem);
+}
+
+.project-story > div:last-child > p {
+  max-width: 31rem;
+  line-height: 1.7;
+}
+
+.project-tags {
+  margin-top: 1rem;
+}
+
+.screen-deck {
+  width: 100%;
+  margin: 0;
+  align-self: center;
+  grid-area: screens;
+  gap: clamp(0.55rem, 1vw, 1rem);
+}
+
+.screen-frame:nth-child(odd) {
+  transform: translateY(0.7rem);
+}
+
+.screen-frame:nth-child(even) {
+  transform: translateY(-0.7rem);
+}
+
+.screen-frame:hover {
+  transform: translateY(-0.35rem) scale(1.035);
+}
+
+.screen-chrome {
+  height: 1.6rem;
+  padding: 0 0.5rem;
+}
+
+.project-links {
+  width: 100%;
+  margin-top: 0;
+  align-self: end;
+  grid-area: links;
+}
+
 @media (max-width: 1024px) {
+  .project-showcase {
+    display: block;
+    min-height: 0;
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+
   .hero-inner {
     grid-template-columns: 1fr;
   }
@@ -1271,6 +1365,8 @@
   }
 
   .project-story {
+    margin-top: 3rem;
+    grid-template-columns: 1.35fr 0.8fr;
     gap: 4rem;
   }
 
@@ -1282,6 +1378,10 @@
     overflow-x: auto;
     grid-template-columns: repeat(5, minmax(13.5rem, 28vw));
     scroll-snap-type: x mandatory;
+  }
+
+  .project-links {
+    margin-top: 5rem;
   }
 
   .screen-frame {
