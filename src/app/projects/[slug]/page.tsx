@@ -98,7 +98,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <section className="case-reel" aria-label={`${project.name} 화면`}>
           <div className="case-reel-head">
             <p>SCREENS</p>
-            <h2>화면은 전부 두고, 담당한 곳만 표시합니다.</h2>
+            <h2>화면마다 담당, 기술, 동작을 적습니다.</h2>
           </div>
           <ol>
             {project.screens.map((screen, index) => (
@@ -126,7 +126,20 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     {screen.mine ? "맡은 화면" : "팀 화면"}
                   </p>
                   <h3>{screen.title}</h3>
-                  <p>{screen.note}</p>
+                  <dl className="case-meta">
+                    <div>
+                      <dt>담당</dt>
+                      <dd>{screen.owner}</dd>
+                    </div>
+                    <div>
+                      <dt>기술</dt>
+                      <dd>{screen.tech}</dd>
+                    </div>
+                    <div>
+                      <dt>동작</dt>
+                      <dd>{screen.behavior}</dd>
+                    </div>
+                  </dl>
                 </div>
               </li>
             ))}

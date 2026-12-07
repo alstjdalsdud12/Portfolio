@@ -10,7 +10,9 @@ export type CaseScreen = {
   alt: string;
   mine: boolean;
   title: string;
-  note: string;
+  owner: string;
+  tech: string;
+  behavior: string;
 };
 
 export type CaseBeat = {
@@ -129,7 +131,9 @@ export const projects: Project[] = [
         alt: "가면가 여행 조건 입력 화면",
         mine: true,
         title: "여행 조건",
-        note: "로그인, 회원가입, 첫 화면(StartPage) 커밋이 있습니다. 날짜, 인원, 동행, 테마, 자차를 넣는 칸입니다.",
+        owner: "최민영. StartPage와 로그인·회원가입 화면 커밋입니다.",
+        tech: "React와 react-router입니다. 세션 확인은 api/Login의 fetchMe, 로그아웃은 logout입니다. 조건 칸은 홈 화면과 같은 FilterBar를 씁니다.",
+        behavior: "화면에 들어오면 fetchMe로 세션을 확인합니다. 로그인이 아니면 안내 카드와 로그인 버튼을 보여주고, 로그인이면 이름과 로그아웃을 보여 준 뒤 fetchMyPlans로 최근 계획 카드를 채웁니다. 날짜, 인원, 동행, 테마, 자차는 filters state에만 담기고, 랜덤 여행지 뽑기를 누르면 그 객체를 location.state로 /home에 넘깁니다. 인증은 팀 README의 1차 방식대로 HttpSession의 user_no이고, 비밀번호는 암호화하지 않습니다.",
       },
       {
         src: "/projects/gmg/gmg2.png",
@@ -138,7 +142,9 @@ export const projects: Project[] = [
         alt: "가면가 지도에서 지역을 고르는 화면",
         mine: false,
         title: "지도에서 지역 선택",
-        note: "카카오맵으로 지역을 고르는 화면입니다. 본인 커밋 메시지에는 이 지도 화면이 없고, 다음의 결과와 일정 화면을 맡았습니다.",
+        owner: "HomePage.jsx 커밋 작성자는 minsung6167입니다. 최민영의 첫 화면이 필터를 이 페이지로 넘기고, 지역을 확정할 때 호출하는 계획 저장 API는 최민영의 PlanService입니다.",
+        tech: "카카오맵 JavaScript SDK로 지도를 그리고, 관광지는 백엔드 /api/tour-spots를 통해 한국관광공사 TourAPI를 받습니다. 지역 후보는 프론트의 cityList입니다.",
+        behavior: "지도는 대한민국 중심 좌표로 한 번만 만듭니다. 랜덤 돌리기는 테마가 있으면 그 테마가 있는 도시만, 없으면 전체 도시에서 하나를 고릅니다. 이전 마커를 지운 뒤 지도를 그 도시로 옮기고, TourAPI 결과 앞 3곳에 깃발 마커를 찍습니다. 마커를 누르면 사진, 이름, 주소 정보창이 열립니다. 가는 날과 오는 날이 없으면 저장하지 않습니다. 이 지역으로 계획짜기는 POST /api/plans로 지역과 필터를 저장하고, 받은 계획 번호로 결과 화면에 이동합니다.",
       },
       {
         src: "/projects/gmg/gmg3.png",
@@ -147,7 +153,9 @@ export const projects: Project[] = [
         alt: "가면가 관광지 탐색 화면",
         mine: true,
         title: "관광지 결과",
-        note: "ResultPage를 만들고 TourAPI 관광지 목록을 연결했습니다. 대표 사진, 지역 이름, 필터 요약, 즐겨찾기 토글이 이 커밋에 있습니다.",
+        owner: "최민영. ResultPage와 TourAPI 관광지 연결, 즐겨찾기 서버 연동 커밋입니다.",
+        tech: "React입니다. 계획은 GET /api/plans/:id, 관광지는 계획에 저장된 법정동 코드로 TourAPI를 다시 조회합니다. 즐겨찾기는 세션 쿠키를 포함한 GET, POST, DELETE /api/plans/:id/favorites입니다.",
+        behavior: "주소의 planId로 계획을 불러 대표 사진, 지역 이름, 필터 요약을 그립니다. 계획을 못 읽으면 로그인 상태를 확인하라는 문구를 보여 줍니다. 관광지 목록은 contentid, 이름, 사진, 좌표로 바꾸고, 이 화면의 평점 값은 null이라 평점 없음으로 표시됩니다. 별을 누르면 이미 담긴 장소는 지우고, 아니면 placeId와 이름, 사진, 좌표를 서버에 추가합니다. FavoriteController는 세션의 user_no가 없거나 내 계획이 아니면 401 또는 404를 돌려줍니다.",
       },
       {
         src: "/projects/gmg/gmg4.png",
@@ -156,7 +164,9 @@ export const projects: Project[] = [
         alt: "가면가 즐겨찾기 화면",
         mine: true,
         title: "즐겨찾기",
-        note: "FavoriteService로 즐겨찾기 저장 API를 나누고, PlanBefore에서 목록과 AI 계획 짜기 버튼을 붙였습니다.",
+        owner: "최민영. PlanBefore 화면과 FavoriteService 분리 커밋입니다.",
+        tech: "React에서 즐겨찾기 목록을 읽고, AI 일정은 POST /api/plans/:id/ai-plan으로 요청합니다. 서버의 FavoriteService는 같은 계획과 같은 placeId가 있으면 새로 저장하지 않습니다.",
+        behavior: "계획과 즐겨찾기를 planId로 각각 불러 사진과 이름을 목록으로 보여 줍니다. 목록이 비어 있으면 홈 탭에서 별을 누르라는 안내를 두고 AI 계획 짜기 버튼을 막습니다. 버튼을 누르면 요청이 끝나는 동안 일정 만드는 중으로 바꾸고, 성공하면 일정 화면으로 이동합니다. 일정 생성 자체는 다음 화면의 PlanService.makeAiPlan이 담당합니다.",
       },
       {
         src: "/projects/gmg/gmg5.png",
@@ -165,29 +175,31 @@ export const projects: Project[] = [
         alt: "가면가 AI 여행 일정 화면",
         mine: true,
         title: "AI 일정",
-        note: "일정 화면 연동과 일차 맞바꾸기 커밋이 있습니다. 팀 README대로 방문 순서는 카카오 API와 알고리즘이 정하고, Gemini는 시간대 문장만 만듭니다.",
+        owner: "최민영. 일정 화면 연동, 체류 시간 재계산, 일차 맞바꾸기 커밋입니다. 클러스터링과 이동시간 호출도 이 PlanService 안에 있습니다.",
+        tech: "Spring Boot의 PlanService가 ClusteringService, GeminiService, KakaoRouteService를 순서대로 부릅니다. Gemini는 gemini-3.5-flash에 JSON으로 답하게 하고, 이동 시간은 카카오 도보, 대중교통, 자차 API입니다. 화면의 지도는 카카오맵 SDK로 일정 좌표를 다시 그립니다.",
+        behavior: "여행 일수만큼 즐겨찾기를 나눠, 경도 순으로 잡은 중심과 거리로 최대 20번 다시 배정합니다. 한 날짜 묶음이 너무 커지지 않게 상한을 둡니다. Gemini 프롬프트는 묶음을 쪼개거나 섞지 말고, 식당 이름 없이 점심, 저녁, 자유시간만 넣으라고 되어 있습니다. 서버는 그 답의 장소 사이에 카카오 이동 분 표를 넣고 10:00부터 체류와 이동을 더해 시작 시각을 계산합니다. 자정을 넘기면 경고 문구를 붙입니다. 화면에서 체류 분이나 하루 시작 시각을 바꾸면 AI를 다시 부르지 않고 그 날의 시각만 다시 더합니다. 일차 화살표는 두 날짜의 dayNumber를 서로 바꿉니다.",
       },
     ],
     beats: [
       {
-        label: "01 화면",
-        title: "첫 화면부터 일정표까지",
-        body: "로그인과 회원가입, 첫 화면, 공통 CSS, 오류 문구, 하단 내비게이션, 결과 화면, 계획 전 화면, 계획 목록, AI 일정 화면을 커밋했습니다.",
+        label: "01 흐름",
+        title: "필터는 화면 사이가 아니라 서버에 남습니다",
+        body: "첫 화면의 조건은 지도 화면으로 넘어갈 때만 state로 전달됩니다. 지역을 확정하면 POST /api/plans가 MySQL에 계획을 저장하고, 이후 결과와 즐겨찾기, 일정은 그 계획 번호로 조회합니다.",
       },
       {
-        label: "02 API",
-        title: "즐겨찾기와 계획 저장",
-        body: "FavoriteService와 PlanService를 분리했습니다. 계획 저장은 POST /api/plans 이고, 계획 조회 API도 같은 흐름의 커밋에 있습니다.",
+        label: "02 일정",
+        title: "모델은 문장과 슬롯만 고릅니다",
+        body: "장소 묶음은 좌표 클러스터링이 만들고, 이동 분은 카카오 길찾기 응답입니다. Gemini는 받은 장소를 하루로 배치하고 이유 문구를 씁니다. 체류 시간을 나중에 고쳐도 이동 분은 그대로 두고 시각만 다시 계산합니다.",
       },
       {
-        label: "03 이어서",
-        title: "일정 테이블은 진행 중",
-        body: "일정 테이블, 클러스터링, 이동시간 서비스는 wip 커밋으로 남아 있습니다. 끝난 기능으로 적지 않습니다.",
+        label: "03 권한",
+        title: "세션의 사용자 번호로 내 계획만 엽니다",
+        body: "즐겨찾기와 계획 API는 세션에 user_no가 있는지 먼저 보고, FavoriteService와 PlanService가 그 번호의 계획인지 확인합니다. 아니면 401 또는 404입니다.",
       },
       {
         label: "04 한계",
-        title: "1차 버전의 인증",
-        body: "팀 README에 적힌 대로 비밀번호는 암호화하지 않고, 세션에 사용자 번호를 저장합니다. 발표 때 말할 한계입니다.",
+        title: "1차 버전은 비밀번호를 암호화하지 않습니다",
+        body: "팀 README에 발표 때 말할 한계로 적혀 있습니다. 인증은 HttpSession에 사용자 번호를 넣는 방식이고, 공개 배포 주소는 없습니다.",
       },
     ],
   },
@@ -274,7 +286,9 @@ export const projects: Project[] = [
         alt: "곁 응급 도우미 첫 화면",
         mine: false,
         title: "홈",
-        note: "파일 주석의 담당은 F3입니다. 본인은 홈으로 버튼을 공용 패턴으로 정리하고, 위치정보를 쓰도록 개발 서버를 HTTPS로 바꿨습니다.",
+        owner: "HomePage.jsx 주석의 담당은 F3입니다. 최민영(F1)은 이 화면 전체를 만들지 않았고, 지도에서 홈으로 돌아가는 버튼 패턴과 위치정보용 HTTPS 개발 서버를 맡았습니다.",
+        tech: "React Router의 Link로 화면을 바꾸고, 119는 tel 링크입니다. 버튼은 공용 클래스 .action으로 같은 크기를 맞춥니다. 개발 서버는 브라우저 위치정보 때문에 Vite의 자체 서명 HTTPS로 뜹니다.",
+        behavior: "홈에는 119 신고, 사진으로 상황 확인, 증상 직접 선택, 응급실 지도가 같은 크기의 행동으로 있습니다. App.jsx는 119 배너를 라우트 밖에 그려서, 어떤 페이지가 오류로 죽어도 배너는 남습니다. 페이지가 죽으면 화면을 불러오지 못했다는 안내로 바꾸고 배너는 계속 누를 수 있습니다.",
       },
       {
         src: "/projects/gyeot/gyeot2.png",
@@ -283,7 +297,9 @@ export const projects: Project[] = [
         alt: "곁 119 신고 안내 화면",
         mine: false,
         title: "119 안내",
-        note: "119 배너와 신고 안내 문구입니다. 배너 파일 주석은 F3이고, 안내 내용은 본인 담당으로 적혀 있지 않습니다.",
+        owner: "119 배너 담당 주석은 F3입니다. 신고 절차 문장은 가이드 콘텐츠 쪽이고, 최민영의 담당 파일로 적혀 있지 않습니다.",
+        tech: "위쪽 빨간 줄은 모든 화면에 고정된 119 배너입니다. 본문은 화면 이동이 아니라, 신고할 때 말할 순서를 보여 주는 콘텐츠입니다.",
+        behavior: "사용자는 환자 유무, 위치, 증상, 나이, 연락처, 응급처치 순서를 읽고 전화 앱의 119로 넘어갑니다. 배너는 스크롤해도 따라오고, 인식이나 지도가 실패해도 이 경로는 막지 않습니다. 팀 규칙 N-01이 이 배너를 항상 남기라고 적고 있습니다.",
       },
       {
         src: "/projects/gyeot/gyeot3.png",
@@ -292,7 +308,9 @@ export const projects: Project[] = [
         alt: "곁 사진으로 상황 확인 화면",
         mine: true,
         title: "사진 업로드",
-        note: "화면 파일 주석에 업로드와 API 연동은 F1, 확인 화면은 F3로 나뉘어 있습니다. 인식이 어려워도 증상 직접 선택은 같은 크기로 남깁니다.",
+        owner: "ResultPage 주석은 업로드와 API 연동을 F1, 확인 화면을 F3로 나눕니다. PhotoUploader.jsx 주석은 업로드 화면 담당을 F2로 적습니다. 최민영은 F1이라 인식 요청 연동이 본인 범위입니다.",
+        tech: "파일 입력으로 사진을 고르고, api/recognitions.js가 FormData로 POST /api/v1/recognitions를 보냅니다. 10MB 제한은 서버 설정과 같은 값입니다. 확신도 숫자 기준은 프론트에 없고, BFF가 내려준 lowConfidence를 따릅니다.",
+        behavior: "처리 고지에 동의한 뒤에만 사진을 고를 수 있습니다. 10MB를 넘으면 서버로 보내지 않고 화면에서 너무 큰 사진이라고 알립니다. 인식 중에도 증상 직접 선택 버튼은 같은 크기로 남아 있습니다. 요청이 실패하면 메시지와 다시 시도, 직접 선택을 함께 보여 줍니다. lowConfidence가 true면 확인 화면을 그리지 않고 /guide로 바꿔 치며, 낮은 확신이라는 state를 넘깁니다.",
       },
       {
         src: "/projects/gyeot/gyeot4.png",
@@ -301,7 +319,9 @@ export const projects: Project[] = [
         alt: "곁 증상 직접 선택 화면",
         mine: false,
         title: "증상 직접 선택",
-        note: "이 파일에는 담당 주석이 없습니다. 인식이 늦어도 119와 직접 선택을 막지 않는 것은 팀 원칙입니다.",
+        owner: "CategoryPickerPage.jsx에는 담당 주석이 없습니다. 가이드를 받아 오는 guides.js 주석은 담당을 F2로 적습니다. 최민영의 화면으로 단정하지 않고, 인식이 낮을 때 이 화면으로 보내는 연결만 ResultPage에 있습니다.",
+        tech: "React가 api/guides.js의 fetchGuides로 BFF 가이드 목록을 받습니다. 목록 데이터는 서버가 주고, 화면은 그 결과를 버튼으로 그립니다.",
+        behavior: "들어오면 로딩을 켜고 가이드 목록을 요청합니다. 성공하면 증상 버튼을 보여주고, 실패하면 오류 상태를 남깁니다. 사진 화면에서 확신도가 낮아 넘어온 경우에는 location.state의 lowConfidence로 그 사실을 함께 안내합니다. 인식이 늦어도 이 선택과 119는 막지 않습니다.",
       },
       {
         src: "/projects/gyeot/gyeot5.png",
@@ -310,24 +330,26 @@ export const projects: Project[] = [
         alt: "곁 주변 응급실 지도 화면",
         mine: true,
         title: "응급실 지도",
-        note: "화면 D 담당은 F1입니다. 주소 검색, 기준 시각, 홈으로, 다시받기를 공용 패턴으로 두고, 서버가 죽으면 카카오맵 키 오류처럼 보이던 문구와 끝나지 않던 로딩을 고쳤습니다.",
+        owner: "HospitalMapPage.jsx 주석의 담당은 F1, 최민영입니다. 주소 검색, 기준 시각, 홈으로, 다시받기와 실패 문구 분리가 이 파일과 F1 커밋에 있습니다.",
+        tech: "지도와 마커, 주소 검색은 카카오맵 JavaScript SDK를 프론트에서 직접 부릅니다. 키는 도메인 제한이 있는 VITE_KAKAO_MAP_KEY만 프론트에 둡니다. 응급실 목록과 병상, 기준 시각은 api/hospitals.js가 BFF의 /api/v1/emergency-rooms를 호출해 받습니다.",
+        behavior: "화면이 열리면 카카오맵 로드와 현재 위치를 같이 기다립니다. 위치 권한이 없거나 시간이 넘으면 서울시청 좌표로 지도를 열고, 기본 위치를 표시했다는 문구를 보여 줍니다. 중심의 빨간 점 주변에 병원 마커를 찍고, 마커를 누르면 이름과 여유 병상, 기준 시각이 열립니다. 주소 검색은 Geocoder로 좌표를 찾아 같은 그리기 함수를 다시 씁니다. 다시받기는 마지막 좌표로 목록만 다시 요청합니다. 지도 스크립트가 실패하면 키와 도메인 등록을 확인하고, 병원 조회가 실패하면 그것과 다른 문구를 보여 줍니다. 기준 시각이 6분이 지나면 받은 지 몇 분 됐는지를 같이 표시합니다.",
       },
     ],
     beats: [
       {
-        label: "01 담당",
-        title: "프론트 F1",
-        body: "파일 주석 기준으로 응급실 지도가 F1입니다. 사진 화면은 업로드와 API 연동이 F1이고, 확인 화면은 F3입니다. 백엔드 폴더는 다른 담당입니다.",
+        label: "01 경계",
+        title: "지도는 브라우저, 병상은 서버",
+        body: "카카오맵 SDK는 프론트가 직접 부르고, 응급실 목록은 BFF만 공공데이터를 조회합니다. 공공데이터 키와 Gemini 키는 서버 환경변수에만 있고, 업로드한 사진은 저장하지 않습니다.",
       },
       {
-        label: "02 화면",
-        title: "지도가 실패해도 다음이 있게",
-        body: "위치 권한이 없거나 조회가 실패해도 주소 검색과 다시받기가 남습니다. 개발 서버는 위치정보 때문에 HTTPS입니다. 스프린트 회고 SP4, SP5의 F1 항목과 커밋이 같습니다.",
+        label: "02 실패",
+        title: "지도 키 오류와 병원 조회 실패를 나눴습니다",
+        body: "한 상태로 묶여 있을 때는 서버가 죽어도 카카오맵 키를 확인하라는 문구가 나왔고, 조회 실패를 받지 않으면 로딩이 끝나지 않았습니다. 상태를 kakao-error와 hospitals-error로 나누고 다시받기에 오류 문구를 붙였습니다.",
       },
       {
         label: "03 기록",
-        title: "CSS가 다른 화면으로 새던 문제",
-        body: "가이드 화면 CSS가 전역 img에 적용돼 지도 마커가 검은 네모로 보였습니다. 트러블슈팅 문서 작성자는 최민영(F1)이고, 수정한 파일은 F2 담당이라 이슈로 넘겼습니다.",
+        title: "가이드 CSS가 지도 마커로 샜습니다",
+        body: "가이드 화면의 전역 img 규칙이 카카오 마커를 검은 네모로 만들었습니다. 트러블슈팅 문서 작성자는 최민영(F1)이고, 고칠 파일은 F2 담당이라 이슈로 넘겼습니다.",
       },
       {
         label: "04 한계",
@@ -417,7 +439,9 @@ export const projects: Project[] = [
         alt: "AI 캐릭터 게임 타이틀 화면",
         mine: true,
         title: "타이틀",
-        note: "1인 개발입니다. AUTHORING.choi.md의 씬 목록과 TitleManager 커밋에 타이틀 화면이 있습니다.",
+        owner: "1인 개발입니다. AUTHORING.choi.md의 개발자는 choi이고, 타이틀 씬은 TitleManager가 담당합니다.",
+        tech: "Unity 2022.3에서 UI를 코드로 만듭니다. 씬 순서는 README에 TitleScene, MainMenuScene, CharacterCreationScene, VillageScene, GameScene으로 적혀 있습니다.",
+        behavior: "타이틀은 시작 문구를 깜빡이고, 화면을 누르면 MainMenuScene으로 넘어갑니다. 이 씬에서는 서버를 부르지 않습니다. 캐릭터 데이터는 다음 화면에서 Node API를 통해 Firestore를 읽습니다.",
       },
       {
         src: "/projects/vibe/vibe2.png",
@@ -426,7 +450,9 @@ export const projects: Project[] = [
         alt: "AI 캐릭터 게임 캐릭터 선택 화면",
         mine: true,
         title: "캐릭터 선택",
-        note: "카드에 외형을 보여주고, 미리보기 비율과 한글 폰트가 깨지던 문제를 커밋으로 고쳤습니다.",
+        owner: "1인 개발입니다. 카드 목록은 MainMenuManager, 새 캐릭터 입력은 CharacterCreationManager입니다.",
+        tech: "Unity의 UnityWebRequest를 감싼 ApiClient가 GET /api/characters와 DELETE /api/characters/:id를 호출합니다. 카드 초상은 RawImage와 AspectRatioFitter로 비율을 맞춥니다.",
+        behavior: "씬이 시작되면 불러오는 중을 보여 주고 저장된 캐릭터를 전부 가져옵니다. 카드에는 번호, 미리보기, 삭제 버튼이 있고, 새 캐릭터 만들기는 CharacterCreationScene으로 갑니다. 생성 화면은 이름, 외형, 무기, 컨셉, 세계관을 POST /api/characters로 보냅니다. 서버는 Groq의 llama-3.3-70b-versatile에 JSON으로 답하게 한 뒤, 모델이 지은 이름을 사용자가 입력한 이름으로 바꿔 스토리에 반영하고 Firestore에 저장합니다. 스키마가 비면 한 번 더 호출합니다. 키가 없으면 mock 응답으로 바뀝니다.",
       },
       {
         src: "/projects/vibe/vibe3.png",
@@ -435,7 +461,9 @@ export const projects: Project[] = [
         alt: "AI 캐릭터 게임 마을 화면",
         mine: true,
         title: "마을",
-        note: "VillageManager 커밋에 상점, 미션, 우편, 캐릭터 정보와 던전 입장 버튼이 있습니다.",
+        owner: "1인 개발입니다. 마을 씬은 VillageManager가 상점, 미션, 가방, 정보 팝업과 던전 입장을 만듭니다.",
+        tech: "Unity UI를 코드로 배치합니다. 골드, 가방, 퀘스트, 출석, 원정은 PATCH /api/characters/:id/state로 Firestore에 저장합니다. 소설은 모험 기록이 있을 때 POST /api/characters/:id/novel을 호출합니다.",
+        behavior: "마을에 들어오면 저장된 골드와 오늘 날짜의 출석을 복원합니다. 가방, 미션, 상점, 정보 버튼을 누르면 팝업이 열리고, 물건을 사거나 미션을 받으면 그 문장을 스토리 로그에 남긴 뒤 SaveState를 호출합니다. 던전 입장은 상태를 저장한 다음 GameScene으로 넘어갑니다. 기록이 없으면 소설 API는 NO_LOG로 거절합니다.",
       },
       {
         src: "/projects/vibe/vibe4.png",
@@ -444,7 +472,9 @@ export const projects: Project[] = [
         alt: "AI 캐릭터 게임 전투 화면",
         mine: true,
         title: "던전",
-        note: "경험치, 레벨, 스킬과 전투 포션, 사망 화면 커밋이 있습니다. 전투에서 죽으면 Firestore의 캐릭터를 지웁니다.",
+        owner: "1인 개발입니다. 전투 씬은 GameManager가 체력, 스킬, 아이템, 사망 처리를 담당합니다.",
+        tech: "전투 중 수치는 GameState에 두고, 마을과 던전이 같은 HP와 경험치를 봅니다. 스킬 목록은 생성 때 받은 uniqueSkill과 레벨별 스킬입니다. 사망 시 ApiClient가 DELETE /api/characters/:id를 호출합니다.",
+        behavior: "던전에 들어가면 저장된 경험치로 레벨을 다시 계산하고, 현재 레벨까지 배운 스킬을 채웁니다. 화면에는 공격, 스킬, 아이템이 있고, 스킬 패널은 learnedSkills를 버튼으로 펼칩니다. 포션은 HP 또는 MP를 회복합니다. 체력이 0이 되면 사망 로그를 남기고 캐릭터를 삭제한 뒤, 캐릭터가 삭제되었다는 결과 문구를 보여 줍니다.",
       },
       {
         src: "/projects/vibe/vibe5.png",
@@ -453,24 +483,26 @@ export const projects: Project[] = [
         alt: "AI 캐릭터 게임 캐릭터 상태 화면",
         mine: true,
         title: "캐릭터 상태",
-        note: "상태 수정 API와 마을 정보 팝업 커밋이 있습니다. 캐릭터 생성은 Groq의 Llama 3.3 70B를 호출합니다.",
+        owner: "1인 개발입니다. 상태 창은 VillageManager의 정보 팝업이고, 수치는 생성 API가 저장한 generated.stats입니다.",
+        tech: "HP, ATK, DEF, MP는 Groq가 만든 JSON을 Firestore에 넣은 값입니다. 경험치 바는 GameState의 현재 경험치와 다음 레벨에 필요한 누적 경험치로 비율을 계산합니다. 팝업은 열 때마다 다시 만들어 레벨과 스킬을 최신으로 맞춥니다.",
+        behavior: "정보 버튼을 누르면 이름과 레벨을 제목으로 하고, 네 능력치를 두 줄로 보여 줍니다. 그 아래 경험치 바는 이번 레벨에서 다음 레벨까지 채운 비율입니다. 상점에서 공격력이 오르거나 레벨이 바뀌면 문구를 다시 그리고 SaveState로 서버에 반영합니다.",
       },
     ],
     beats: [
       {
-        label: "01 범위",
-        title: "1인 개발",
-        body: "AUTHORING.choi.md의 개발자는 choi, 1인 팀입니다. 기획, Unity 클라이언트, Node.js API, Firestore, 발표 자료를 한 저장소에서 진행했습니다.",
+        label: "01 경계",
+        title: "Unity는 화면, Node는 생성과 저장",
+        body: "클라이언트는 ApiClient로만 서버를 부릅니다. Express의 /api/characters가 생성, 목록, 상태 수정, 삭제, 소설을 받고, Firestore에 캐릭터 문서를 남깁니다.",
       },
       {
-        label: "02 씬",
-        title: "타이틀에서 마을, 던전까지",
-        body: "문서의 씬은 타이틀, 캐릭터 선택, 캐릭터 생성, 게임 씬입니다. 이후 커밋으로 마을 씬이 추가됐습니다.",
+        label: "02 모델",
+        title: "이름만 사용자가 정하고 나머지는 JSON으로 받습니다",
+        body: "생성 요청은 외형, 무기, 컨셉, 세계관을 llama-3.3-70b-versatile에 보냅니다. 응답이 JSON 스키마를 지키지 않으면 한 번 더 호출하고, 스토리 안의 모델 이름은 사용자가 입력한 이름으로 바꿉니다.",
       },
       {
-        label: "03 API",
-        title: "생성과 저장은 클라이언트 밖",
-        body: "README의 API는 캐릭터 목록, 생성, 상태 수정, 삭제, 소설 생성입니다. 초기 Claude 호출은 Groq로 바꾼 커밋이 있습니다.",
+        label: "03 기록",
+        title: "플레이 문장이 소설의 입력이 됩니다",
+        body: "상점 구매와 전투 사망은 storyLog에 날짜와 문장으로 쌓입니다. 기록이 없으면 소설 API는 400 NO_LOG를 돌려주고, 있으면 그 로그와 캐릭터 설정으로 소설을 만듭니다.",
       },
       {
         label: "04 실행",
