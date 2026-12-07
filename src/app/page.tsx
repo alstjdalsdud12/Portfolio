@@ -67,6 +67,8 @@ const projectVisuals = [
   },
 ] as const;
 
+const assetBase = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export default function Home() {
   return (
     <div className="portfolio-shell">
@@ -220,7 +222,7 @@ export default function Home() {
                           <small>SCREEN {String(imageIndex + 1).padStart(2, "0")}</small>
                         </div>
                         <Image
-                          src={image.src}
+                          src={`${assetBase}${image.src}`}
                           width={image.width}
                           height={image.height}
                           sizes="(max-width: 640px) 64vw, (max-width: 1024px) 28vw, 19vw"
