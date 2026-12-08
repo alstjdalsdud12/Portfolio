@@ -98,7 +98,11 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <section className="case-reel" aria-label={`${project.name} 화면`}>
           <div className="case-reel-head">
             <p>SCREENS</p>
-            <h2>화면마다 담당, 기술, 동작을 적습니다.</h2>
+            <h2>
+              {project.slug === "vibe-coding-project"
+                ? "화면마다 설명, 기술, 동작을 적습니다."
+                : "화면마다 담당, 기술, 동작을 적습니다."}
+            </h2>
           </div>
           <ol>
             {project.screens.map((screen, index) => (
@@ -128,7 +132,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   <h3>{screen.title}</h3>
                   <dl className="case-meta">
                     <div>
-                      <dt>담당</dt>
+                      <dt>{project.slug === "vibe-coding-project" ? "설명" : "담당"}</dt>
                       <dd>{screen.owner}</dd>
                     </div>
                     <div>
